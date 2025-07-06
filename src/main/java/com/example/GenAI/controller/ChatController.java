@@ -1,21 +1,24 @@
 package com.example.GenAI.controller;
-import com.example.GenAI.model.RequestModel;
-import com.example.GenAI.model.ResponseModel;
-import com.example.GenAI.service.GeminiService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
 
-@RestController
-@RequestMapping("/chat")
-public class ChatController {
+    import com.example.GenAI.service.GeminiService;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.stereotype.Controller;
+    import org.springframework.web.bind.annotation.*;
 
-    @Autowired
-    private GeminiService geminiService;
+    import java.util.HashMap;
+    import java.util.Map;
 
-    @PostMapping("/genAI")
-    public ResponseModel chat(@RequestBody RequestModel request) {
-        String aiResponse = geminiService.getGeminiResponse(request.getText());
-        return new ResponseModel(aiResponse);
+    @Controller
+    @RequestMapping("/chat")
+    public class ChatController {
+
+        @Autowired
+        private GeminiService geminiService;
+
+        // Serve the chat page
+        @GetMapping
+        public String chatPage() {
+            return "chat"; // Ensure this matches the template file name
+        }
     }
-}
 

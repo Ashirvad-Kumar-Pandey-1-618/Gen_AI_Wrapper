@@ -1,0 +1,23 @@
+package com.example.GenAI.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class HelloController {
+
+    @GetMapping("/")
+    public String home() {
+        return "home"; // Matches `home.html` in `src/main/resources/templates`
+    }
+
+    @GetMapping("/about")
+    public String aboutPage() {
+        return "about"; // Matches `about.html` in `src/main/resources/templates`
+    }
+
+//    @GetMapping("/chatPage")
+//    public String chatPage() {
+//        return "chat"; // Matches `chat.html` in `src/main/resources/templates`
+//    }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Chat</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .chat-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .chat-header {
+            text-align: center;
+            color: #444;
+            margin-bottom: 20px;
+        }
+        .messages {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        .message {
+            margin: 10px 0;
+            display: flex;
+        }
+        .user-message {
+            margin-left: auto;
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 70%;
+        }
+        .gemini-message {
+            margin-right: auto;
+            background-color: #28a745;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 70%;
+        }
+        .input-container {
+            display: flex;
+            margin-top: 20px;
+        }
+        .input-container input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .input-container button {
+            margin-left: 10px;
+            padding: 10px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .input-container button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="chat-container">
+    <h1 class="chat-header">Chat with Gemini</h1>
+    <div class="messages" id="messages">
+        <!-- Messages will be dynamically appended here -->
+    </div>
+    <div class="input-container">
+        <input type="text" id="userMessage" placeholder="Type your message..." required>
+        <button id="sendButton">Send</button>
+    </div>
+</div>
+<script>
+    document.getElementById('sendButton').addEventListener('click', function () {
+    const userMessage = document.getElementById('userMessage').value;
+    if (userMessage.trim() === '') return;
+
+    // Append user message to chat
+    const userMessageDiv = document.createElement('div');
+    userMessageDiv.className = 'message user-message';
+    userMessageDiv.textContent = userMessage;
+    document.getElementById('messages').appendChild(userMessageDiv);
+
+    // Send message to server via AJAX
+    fetch('/chat/api', { // Ensure the endpoint is /chat/api
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ userMessage })
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Append Gemini reply to chat
+        const geminiMessageDiv = document.createElement('div');
+        geminiMessageDiv.className = 'message gemini-message';
+        geminiMessageDiv.textContent = data.geminiReply;
+        document.getElementById('messages').appendChild(geminiMessageDiv);
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+
+    // Clear input field
+    document.getElementById('userMessage').value = '';
+});
+</script>
+</body>
+</html>
