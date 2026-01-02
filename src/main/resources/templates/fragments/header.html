@@ -1,14 +1,15 @@
-<!-- src/main/resources/templates/fragments/header.html -->
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="siteHeader">
     <header class="site-header container">
         <a class="brand" href="/">Ashirvad</a>
         <nav class="main-nav" role="navigation" aria-label="Main">
             <a href="/" class="nav-link">Home</a>
-            <a href="/about" class="nav-link">About</a>
-            <a href="/projects" class="nav-link">Projects</a>
+            <a href="/chat" class="nav-link">Chat with AI</a>
+            <a href="/about" class="nav-link">Learn More</a>
             <a href="/contact" class="nav-link">Contact</a>
-            <a href="/chat" class="nav-link">Chat</a>
+            <a href="/projects" class="nav-link">Other Projects</a>
         </nav>
-        <a class="btn cta" href="/contact">Contact</a>
+        <a class="btn cta" href="/portfolio" style="display:flex; align-items:center;">
+            Portfolio <span style="margin-left:4px;">&#8594;</span>
+        </a>
     </header>
 </div>
