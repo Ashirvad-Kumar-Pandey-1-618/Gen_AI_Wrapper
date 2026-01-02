@@ -1,0 +1,74 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Projects — Ashirvad Kumar Pandey')}"></head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<main class="container" role="main">
+    <section aria-labelledby="projects-title" style="margin-top:18px;">
+        <h1 id="projects-title">Selected Projects</h1>
+        <p class="project-meta" style="margin-top:8px; max-width:900px;">
+            A curated selection of projects that highlight backend systems, data engineering, and AI integrations.
+            Each entry includes the tech stack and a short impact statement.
+        </p>
+
+        <div class="projects-grid" style="margin-top:18px;">
+            <!-- Project: AI Personality Wrapper -->
+            <article class="project-card" id="project-ai-wrapper">
+                <h3>AI Personality Wrapper</h3>
+                <p class="project-meta">Spring Boot, Python, GenAI APIs — configurable multi‑persona assistant framework with rapid feedback loops.</p>
+                <div class="badges" aria-hidden="true">
+                    <span class="badge">Spring Boot</span><span class="badge">Python</span><span class="badge">GenAI</span>
+                </div>
+                <p class="project-meta" style="margin-top:8px;">
+                    Built a flexible assistant framework supporting multiple personas and quick iteration for user feedback.
+                    Designed for rapid prototyping and safe persona switching.
+                </p>
+                <div class="project-actions">
+                    <a class="link-ghost" href="https://github.com/your/ai-personality-wrapper" target="_blank" rel="noopener">GitHub</a>
+                    <a class="link-ghost" href="/files/ai-personality-demo" target="_blank" rel="noopener">Live Demo</a>
+                </div>
+            </article>
+
+            <!-- Project: Financial Audit Automation -->
+            <article class="project-card" id="project-fin-audit">
+                <h3>Financial Audit Automation</h3>
+                <p class="project-meta">Angular, Spring Boot, Snowflake — end-to-end platform for audit reporting and P&L automation.</p>
+                <div class="badges" aria-hidden="true">
+                    <span class="badge">Angular</span><span class="badge">Spring</span><span class="badge">Snowflake</span>
+                </div>
+                <p class="project-meta" style="margin-top:8px;">
+                    Engineered a platform that reduced reporting turnaround by 40% and automated P&L anomaly detection, saving significant analyst time.
+                </p>
+                <div class="project-actions">
+                    <a class="link-ghost" href="https://github.com/your/fin-audit" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
+
+            <!-- Project: Pilot Assistant -->
+            <article class="project-card" id="project-pilot-assistant">
+                <h3>Pilot Assistant</h3>
+                <p class="project-meta">Java, SWT, Swing — desktop application for real-time wind analytics and secure communication.</p>
+                <div class="badges" aria-hidden="true">
+                    <span class="badge">Java</span><span class="badge">SWT</span><span class="badge">Real-time</span>
+                </div>
+                <p class="project-meta" style="margin-top:8px;">
+                    Focused on safety and situational awareness; integrated live analytics and secure messaging for emergency coordination.
+                </p>
+                <div class="project-actions">
+                    <a class="link-ghost" href="https://github.com/your/pilot-assistant" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- More projects CTA -->
+        <div style="margin-top:20px;">
+            <a class="btn primary" href="/contact">Discuss a project</a>
+            <a class="btn outline" href="/download/resume" download style="margin-left:10px;">Download Resume</a>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+</body>
+</html>

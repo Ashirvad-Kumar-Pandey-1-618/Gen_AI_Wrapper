@@ -1,75 +1,174 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Gemini</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f9;
-            color: #333;
-        }
-        header {
-            background-color: #007bff;
-            color: #fff;
-            padding: 20px;
-            text-align: center;
-        }
-        header h1 {
-            margin: 0;
-        }
-        nav {
-            margin: 20px auto;
-            text-align: center;
-        }
-        nav a {
-            text-decoration: none;
-            color: #007bff;
-            font-size: 18px;
-            margin: 0 15px;
-            padding: 10px 20px;
-            border: 1px solid #007bff;
-            border-radius: 4px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        nav a:hover {
-            background-color: #007bff;
-            color: #fff;
-        }
-        main {
-            max-width: 800px;
-            margin: 50px auto;
-            text-align: center;
-        }
-        footer {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 10px;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
-</head>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Ashirvad Kumar Pandey — Software Engineer')}"></head>
 <body>
-<header>
-    <h1>Welcome to Gemini</h1>
-    <p>Your AI-powered assistant</p>
-</header>
-<nav>
-    <a href="/about">About</a>
-    <a href="/chat">Chat</a>
-</nav>
-<main>
-    <h2>Explore Gemini</h2>
-    <p>Click on the "About" section to learn more about Gemini or start chatting by clicking on "Chat".</p>
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<main class="container" role="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Ashirvad Kumar Pandey</h1>
+        <p class="lead">Software Engineer — Full Stack | Data Engineering | AI Systems (FinTech)</p>
+
+        <div class="row" style="align-items:center; gap:12px; margin-top:12px;">
+            <a class="btn primary" href="/projects">Selected Projects</a>
+            <a class="btn outline" href="/contact">Contact</a>
+            <a class="btn" href="/download/resume" download>Download Resume</a>
+        </div>
+
+        <div style="margin-top:14px; color:var(--muted); font-size:14px;">
+            <span style="margin-right:12px;">📍 Patna, India</span>
+            <span style="margin-right:12px;">✉️ ashirvadpandey1@gmail.com</span>
+            <span style="margin-right:12px;">📞 +91 82925 99693</span>
+            <a class="link-ghost" href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </section>
+
+    <!-- ONE-LINE SUMMARY -->
+    <section style="margin-top:28px;">
+        <h2 class="section-title">Summary</h2>
+        <p class="project-meta" style="max-width:900px;">
+            Backend and data engineering specialist with hands-on experience building Spring Boot microservices,
+            scalable ETL pipelines, and AI-driven analytics for FinTech. Delivered automation that reduced reporting
+            turnaround and manual analysis time while improving reliability and observability.
+        </p>
+    </section>
+
+    <!-- QUICK HIGHLIGHTS -->
+    <section style="margin-top:28px;">
+        <h2 class="section-title">Quick Highlights</h2>
+        <div class="row" style="flex-wrap:wrap; margin-top:12px;">
+            <div class="project-card" style="flex:1; min-width:220px;">
+                <h3>Impact</h3>
+                <p class="project-meta">Cut reporting turnaround by 40%; automated P&L insights reducing manual effort by 60%.</p>
+            </div>
+
+            <div class="project-card" style="flex:1; min-width:220px;">
+                <h3>Scale</h3>
+                <p class="project-meta">Built ETL and streaming pipelines with Spark, Snowflake, and Airflow for production workloads.</p>
+            </div>
+
+            <div class="project-card" style="flex:1; min-width:220px;">
+                <h3>Tooling</h3>
+                <p class="project-meta">CI/CD, Terraform, Hazelcast caching, and micro-frontend migrations to React for faster releases.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section style="margin-top:32px;">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="projects-grid" style="margin-top:12px;">
+            <article class="project-card" id="project-ai-wrapper">
+                <h3>AI Personality Wrapper</h3>
+                <p class="project-meta">Spring Boot, Python, GenAI APIs — configurable multi‑persona assistant framework with rapid feedback loops.</p>
+                <div class="badges" aria-hidden="true">
+                    <span class="badge">Spring Boot</span><span class="badge">Python</span><span class="badge">GenAI</span>
+                </div>
+                <div class="project-actions">
+                    <a class="link-ghost" href="https://github.com/your/ai-personality-wrapper" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
+
+            <article class="project-card" id="project-pilot-assistant">
+                <h3>Pilot Assistant</h3>
+                <p class="project-meta">Java desktop app for situational awareness with real-time wind analytics and secure comms.</p>
+                <div class="badges" aria-hidden="true">
+                    <span class="badge">Java</span><span class="badge">SWT</span><span class="badge">Real-time</span>
+                </div>
+                <div class="project-actions">
+                    <a class="link-ghost" href="https://github.com/your/pilot-assistant" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
+
+            <article class="project-card" id="project-fin-audit">
+                <h3>Financial Audit Automation</h3>
+                <p class="project-meta">End-to-end platform (Angular + Spring Boot + Snowflake) that improved reporting turnaround by 40%.</p>
+                <div class="badges" aria-hidden="true">
+                    <span class="badge">Angular</span><span class="badge">Snowflake</span><span class="badge">ETL</span>
+                </div>
+                <div class="project-actions">
+                    <a class="link-ghost" href="https://github.com/your/fin-audit" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SNAPSHOT -->
+    <section style="margin-top:32px;">
+        <h2 class="section-title">Experience</h2>
+        <div style="margin-top:12px; display:grid; gap:12px;">
+            <div class="project-card">
+                <strong>Wissen Technology | Morgan Stanley</strong>
+                <div class="project-meta">Software Developer / Full-Stack Data Engineering Consultant — Jun 2025 - Present</div>
+                <ul style="margin:8px 0 0 18px; color:var(--muted);">
+                    <li>Built financial audit automation platform; integrated Angular UI with Spring Boot microservices and Snowflake.</li>
+                    <li>Applied AI anomaly detection for P&L insights, reducing manual analysis time by ~60%.</li>
+                    <li>Led Airflow/Celery automation for milestone tracking to improve reliability and failover.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <strong>Wissen Technology | Morgan Stanley</strong>
+                <div class="project-meta">SDE Intern / Technical Consultant — Feb 2024 - May 2025</div>
+                <ul style="margin:8px 0 0 18px; color:var(--muted);">
+                    <li>Automated 200+ hours/week of manual EUC effort via Spark ETL and predictive pipelines.</li>
+                    <li>Migrated legacy frontends to React micro-frontends and built shared UI components.</li>
+                    <li>Optimized Spark queries (up to 80% faster) and introduced Hazelcast caching (70% boost).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION & SKILLS -->
+    <section style="margin-top:32px; display:grid; grid-template-columns:1fr 320px; gap:20px;">
+        <div>
+            <h2 class="section-title">Education</h2>
+            <div class="project-card" style="padding:14px;">
+                <strong>Lovely Professional University</strong>
+                <div class="project-meta">B.Tech, Computer Science — Aug 2021 - May 2025</div>
+            </div>
+        </div>
+
+        <aside>
+            <h2 class="section-title">Skills</h2>
+            <div class="contact-card" style="padding:12px;">
+                <div class="skills-grid">
+                    <span class="skill-pill">Java</span>
+                    <span class="skill-pill">Python</span>
+                    <span class="skill-pill">Spring Boot</span>
+                    <span class="skill-pill">Apache Spark</span>
+                    <span class="skill-pill">Airflow</span>
+                    <span class="skill-pill">Snowflake</span>
+                    <span class="skill-pill">Kubernetes</span>
+                    <span class="skill-pill">Docker</span>
+                    <span class="skill-pill">React</span>
+                    <span class="skill-pill">Terraform</span>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section style="margin-top:36px;">
+        <div class="contact-card">
+            <h2 class="section-title">Interested in hiring or collaborating?</h2>
+            <p class="project-meta">Quick replies, available for interviews and contract work.</p>
+            <div style="margin-top:12px;">
+                <a class="btn primary" href="/contact">Contact Me</a>
+                <a class="btn" href="/chat" style="margin-left:8px;">Open Chat</a>
+            </div>
+        </div>
+    </section>
 </main>
-<footer>
-    <p>&copy; 2023 Gemini. All rights reserved.</p>
-</footer>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script>
+    (function(){
+      const main = document.querySelector('main');
+      if(main) main.setAttribute('tabindex','-1');
+    })();
+</script>
 </body>
 </html>

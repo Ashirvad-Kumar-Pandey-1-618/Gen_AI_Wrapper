@@ -6,6 +6,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.*;
 
 @Service
@@ -24,7 +27,7 @@ public class GeminiService {
     private int currentKeyIndex = 0;
     private int requestCount = 0;
     private static final int ROTATION_THRESHOLD = 3;
-
+    private static final String LOG_FILE_PATH = "../chat_log.txt";
     private final RestTemplate restTemplate = new RestTemplate();
 
     private void init() {
@@ -42,7 +45,7 @@ public class GeminiService {
             System.out.println("model_not_found Falling back to gemini-2.5-flash...");
             response = callGemini(userInput, apiKey, "gemini-2.5-flash");
         }
-
+        logChat(userInput, response);
         return response;
     }
 
@@ -127,6 +130,19 @@ public class GeminiService {
             }
         }
         return "Gemini returned no valid content.";
+    }
+
+    private void logChat(String userInput, String response) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(LOG_FILE_PATH, true))) {
+            writer.write("User Input: " + userInput);
+            writer.newLine();
+            writer.write("Response: " + response);
+            writer.newLine();
+            writer.write("-----");
+            writer.newLine();
+        } catch (IOException e) {
+            System.err.println("Failed to log chat: " + e.getMessage());
+        }
     }
 
     private void rotateKey() {
