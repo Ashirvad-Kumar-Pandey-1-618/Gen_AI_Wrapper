@@ -1,171 +1,268 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/head :: head('Chat with AI')}">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f9f9f9;
-            margin: 0;
-            padding: 0;
-        }
-        .chat-container {
-            max-width: 800px;
-            margin: 20px auto;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-        }
-        .chat-header {
-            background: #0078d7;
-            color: #fff;
-            padding: 15px;
-            text-align: center;
-            font-size: 1.5rem;
-        }
-        .messages {
-            padding: 15px;
-            height: 400px;
-            overflow-y: auto;
-            border-bottom: 1px solid #ddd;
-        }
-        .message {
-            margin-bottom: 10px;
-            padding: 10px;
-            border-radius: 5px;
-            max-width: 70%;
-        }
-        .user-message {
-            background: #0078d7;
-            color: #fff;
-            align-self: flex-end;
-            margin-left: auto;
-        }
-        .gemini-message {
-            background: #f1f1f1;
-            color: #333;
-        }
-        .timestamp {
-            font-size: 0.8rem;
-            color: #888;
-            margin-top: 5px;
-        }
-        .input-container {
-            display: flex;
-            padding: 10px;
-            background: #f1f1f1;
-        }
-        .input-container input {
-            flex: 1;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            margin-right: 10px;
-        }
-        .input-container button {
-            padding: 10px 20px;
-            background: #0078d7;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .input-container button:hover {
-            background: #005bb5;
-        }
-        .telegram-btn {
-            display: block;
-            text-align: center;
-            margin: 20px 0;
-            padding: 10px 20px;
-            background: #0088cc;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-        .telegram-btn:hover {
-            background: #006699;
-        }
-        .loading {
-            font-style: italic;
-            color: #888;
-            margin-top: 10px;
-        }
-    </style>
-</head>
-<body>
-<div th:replace="~{fragments/header :: siteHeader}"></div>
+            <html xmlns:th="http://www.thymeleaf.org">
+            <head>
+                <style>
+                    .body {
+                        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+                        background-color: #f6f7fb;
+                        margin: 0;
+                        padding: 0;
+                    }
+                    /* Chat-specific header styles */
+                    .chat-header-container {
+                      display:flex;
+                      align-items:center;
+                      justify-content:space-between;
+                      gap:16px;
+                      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+                      padding:14px 20px;
+                      border-radius:12px;
+                      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+                      margin-top:18px;
+                      position:sticky;
+                      top:12px;
+                      z-index:40;
+                      max-width: 75%;
+                      text-align: center;
+                      margin-left: 12.5%;
+                      margin-right: 12.5%;
+                    }
 
-<main class="container" role="main">
-    <section class="chat-container">
-        <div class="chat-header">Chat with Gemini</div>
-        <div class="messages" id="messages">
-            <!-- Messages will be dynamically appended here -->
-        </div>
-        <div class="input-container">
-            <input type="text" id="userMessage" placeholder="Type your message..." required>
-            <button id="sendButton">Send</button>
-        </div>
-        <a href="https://t.me/your_telegram_bot" class="telegram-btn" target="_blank">Try Our Telegram AI Bot</a>
-    </section>
-</main>
+                    .chat-header-brand {
+                        font-weight: 700;
+                        font-size: 20px;
+                        color: #111827;
+                        text-decoration: none;
+                        letter-spacing: 0.2px;
+                    }
 
-<div th:replace="~{fragments/footer :: siteFooter}"></div>
+                    .chat-header-nav {
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                    }
 
-<script>
-    const messagesContainer = document.getElementById('messages');
-    const userMessageInput = document.getElementById('userMessage');
-    const sendButton = document.getElementById('sendButton');
+                    .chat-header-nav-link {
+                        color: #6b7280;
+                        text-decoration: none;
+                        padding: 8px 12px;
+                        border-radius: 8px;
+                        font-weight: 600;
+                        transition: all 0.18s ease;
+                        font-size: 15px;
+                    }
 
-    sendButton.addEventListener('click', function () {
-        const userMessage = userMessageInput.value.trim();
-        if (userMessage === '') return;
+                    .chat-header-nav-link:hover,
+                    .chat-header-nav-link:focus {
+                        color: #0666e6;
+                        background: #e8f1ff;
+                        outline: none;
+                        transform: translateY(-1px);
+                    }
 
-        // Append user message with timestamp
-        const userMessageDiv = document.createElement('div');
-        userMessageDiv.className = 'message user-message';
-        userMessageDiv.innerHTML = `${userMessage}<div class="timestamp">${new Date().toLocaleTimeString()}</div>`;
-        messagesContainer.appendChild(userMessageDiv);
+                    .chat-header-btn {
+                        display: inline-block;
+                        padding: 10px 14px;
+                        border-radius: 10px;
+                        text-decoration: none;
+                        font-weight: 600;
+                        cursor: pointer;
+                        background: white;
+                        color: #0000FF;
+                        box-shadow: 0 6px 14px rgba(11, 116, 255, 0.12);
+                    }
 
-        // Scroll to the bottom
-        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    .chat-header-btn:hover {
+                        background: #0666e6;
+                    }
 
-        // Show loading indicator
-        const loadingDiv = document.createElement('div');
-        loadingDiv.className = 'loading';
-        loadingDiv.textContent = 'Awaiting AI response...';
-        messagesContainer.appendChild(loadingDiv);
+                    /* Chat-specific styles */
+                    .chat-container {
+                        max-width: 800px;
+                        margin: 20px auto;
+                        background: #fff;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                        overflow: hidden;
+                    }
 
-        // Send message to server via AJAX
-        fetch('/chat/api', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ userMessage })
-        })
-        .then(response => response.json())
-        .then(data => {
-            // Remove loading indicator
-            messagesContainer.removeChild(loadingDiv);
+                    .chat-header {
+                        background: #0078d7;
+                        color: #fff;
+                        padding: 15px;
+                        text-align: center;
+                        font-size: 1.5rem;
+                    }
 
-            // Append Gemini reply with timestamp
-            const geminiMessageDiv = document.createElement('div');
-            geminiMessageDiv.className = 'message gemini-message';
-            geminiMessageDiv.innerHTML = `${data.geminiReply}<div class="timestamp">${new Date().toLocaleTimeString()}</div>`;
-            messagesContainer.appendChild(geminiMessageDiv);
+                    .messages {
+                        padding: 15px;
+                        height: 400px;
+                        overflow-y: auto;
+                        border-bottom: 1px solid #ddd;
+                    }
 
-            // Scroll to the bottom
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            messagesContainer.removeChild(loadingDiv);
-        });
+                    .message {
+                        margin-bottom: 10px;
+                        padding: 10px;
+                        border-radius: 5px;
+                        max-width: 70%;
+                    }
 
-        // Clear input field
-        userMessageInput.value = '';
-    });
-</script>
-</body>
-</html>
+                    .user-message {
+                        background: #0078d7;
+                        color: #fff;
+                        align-self: flex-end;
+                        margin-left: auto;
+                    }
+
+                    .gemini-message {
+                        background: #f1f1f1;
+                        color: #333;
+                    }
+
+                    .timestamp {
+                        font-size: 0.8rem;
+                        color: #555;
+                        margin-top: 5px;
+                    }
+
+                    .input-container {
+                        display: flex;
+                        padding: 10px;
+                        background: #f1f1f1;
+                    }
+
+                    .input-container input {
+                        flex: 1;
+                        padding: 10px;
+                        border: 1px solid #ddd;
+                        border-radius: 5px;
+                        margin-right: 10px;
+                    }
+
+                    .input-container button {
+                        padding: 10px 20px;
+                        background: #0078d7;
+                        color: #fff;
+                        border: none;
+                        border-radius: 5px;
+                        cursor: pointer;
+                    }
+
+                    .input-container button:hover {
+                        background: #005bb5;
+                    }
+
+                    .telegram-btn {
+                        display: block;
+                        text-align: center;
+                        margin: 20px 0;
+                        padding: 10px 20px;
+                        background: #0088cc;
+                        color: #fff;
+                        text-decoration: none;
+                        border-radius: 5px;
+                    }
+
+                    .telegram-btn:hover {
+                        background: #006699;
+                    }
+
+                    .loading {
+                        font-style: italic;
+                        color: #888;
+                        margin-top: 10px;
+                    }
+                    .site-footer {
+                    text-align: center;
+                }
+                </style>
+            </head>
+            <body class="body">
+                <header class="chat-header-container container">
+                    <a class="chat-header-brand" href="/">Ashirvad</a>
+                    <nav class="chat-header-nav">
+                        <a href="/" class="chat-header-nav-link">Home</a>
+                        <a href="/chat" class="chat-header-nav-link">Chat with AI</a>
+                        <a href="/about" class="chat-header-nav-link">Learn More</a>
+                        <a href="/contact" class="chat-header-nav-link">Contact</a>
+                        <a href="/projects" class="chat-header-nav-link">Other Projects</a>
+                    </nav>
+                    <a class="chat-header-btn" href="/portfolio">Portfolio &#8594;</a>
+                </header>
+
+                <main class="container" role="main">
+                    <section class="chat-container">
+                        <div class="chat-header">Chat with Gemini</div>
+                        <div class="messages" id="messages">
+                            <!-- Messages will be dynamically appended here -->
+                        </div>
+                        <div class="input-container">
+                            <input type="text" id="userMessage" placeholder="Type your message..." required>
+                            <button id="sendButton">Send</button>
+                        </div>
+                        <a href="https://t.me/your_telegram_bot" class="telegram-btn" target="_blank">Try Our Telegram AI Bot</a>
+                    </section>
+                </main>
+
+                <footer class="site-footer">
+                    <p>&copy; 2026 Ashirvad. <a href="/files/resume.pdf">Resume</a></p>
+                </footer>
+
+                <script>
+                    const messagesContainer = document.getElementById('messages');
+                    const userMessageInput = document.getElementById('userMessage');
+                    const sendButton = document.getElementById('sendButton');
+
+                    sendButton.addEventListener('click', function () {
+                        const userMessage = userMessageInput.value.trim();
+                        if (userMessage === '') return;
+
+                        // Append user message with timestamp
+                        const userMessageDiv = document.createElement('div');
+                        userMessageDiv.className = 'message user-message';
+                        userMessageDiv.innerHTML = `${userMessage}<div class="timestamp">${new Date().toLocaleTimeString()}</div>`;
+                        messagesContainer.appendChild(userMessageDiv);
+
+                        // Scroll to the bottom
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+                        // Show loading indicator
+                        const loadingDiv = document.createElement('div');
+                        loadingDiv.className = 'loading';
+                        loadingDiv.textContent = 'Awaiting AI response...';
+                        messagesContainer.appendChild(loadingDiv);
+
+                        // Send message to server via AJAX
+                        fetch('/chat/api', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ userMessage })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            // Remove loading indicator
+                            messagesContainer.removeChild(loadingDiv);
+
+                            // Append Gemini reply with timestamp
+                            const geminiMessageDiv = document.createElement('div');
+                            geminiMessageDiv.className = 'message gemini-message';
+                            geminiMessageDiv.innerHTML = `${data.geminiReply}<div class="timestamp">${new Date().toLocaleTimeString()}</div>`;
+                            messagesContainer.appendChild(geminiMessageDiv);
+
+                            // Scroll to the bottom
+                            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            messagesContainer.removeChild(loadingDiv);
+                        });
+
+                        // Clear input field
+                        userMessageInput.value = '';
+                    });
+                </script>
+            </body>
+            </html>
