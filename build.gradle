@@ -8,23 +8,6 @@ plugins {
 group = 'com.example'
 version = '1.0.0-SNAPSHOT'
 
-jib {
-	from {
-		image = 'eclipse-temurin:17-jre'
-	}
-	to {
-		image = 'sdeashirvad/genai:latest'
-		auth {
-			username = 'sdeashirvad'
-			password = 'ILOVEmaths1!'
-		}
-	}
-	container {
-		mainClass = 'com.example.GenAI.GenAiApplication'
-		jvmFlags = ['-Xms512m', '-Xmx1024m']
-		ports = ['8080']
-	}
-}
 
 java {
 	toolchain {
