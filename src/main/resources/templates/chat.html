@@ -19,9 +19,9 @@
                       border-radius:12px;
                       box-shadow:0 6px 18px rgba(15,23,42,0.06);
                       margin-top:18px;
-                      position:sticky;
-                      top:12px;
-                      z-index:40;
+<!--                      position:sticky;-->
+                      top:0;
+                      z-index:50;
                       max-width: 75%;
                       text-align: center;
                       margin-left: 12.5%;
@@ -214,7 +214,7 @@
                     const userMessageInput = document.getElementById('userMessage');
                     const sendButton = document.getElementById('sendButton');
 
-                    sendButton.addEventListener('click', function () {
+                    function sendMessage() {
                         const userMessage = userMessageInput.value.trim();
                         if (userMessage === '') return;
 
@@ -262,6 +262,15 @@
 
                         // Clear input field
                         userMessageInput.value = '';
+                    }
+
+                    sendButton.addEventListener('click', sendMessage);
+
+                    // Add event listener for Enter key
+                    userMessageInput.addEventListener('keydown', function (event) {
+                        if (event.key === 'Enter') {
+                            sendMessage();
+                        }
                     });
                 </script>
             </body>
