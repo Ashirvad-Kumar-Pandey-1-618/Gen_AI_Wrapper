@@ -1,6 +1,5 @@
 package com.example.GenAI.controller;
 
-import com.example.GenAI.dto.ContactForm;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,9 +24,6 @@ public class HelloController {
 
     @GetMapping("/contact")
     public String contactPage(Model model) {
-        if (!model.containsAttribute("contactForm")) {
-            model.addAttribute("contactForm", new ContactForm());
-        }
         return "contact";
     }
 
